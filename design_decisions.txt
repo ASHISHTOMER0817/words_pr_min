@@ -1,0 +1,2 @@
+Why I choose electron over cpp, first cpp has so much boilerplate but it will be fast not like electron with 200MB, but I will perform better
+at nodejs development.
