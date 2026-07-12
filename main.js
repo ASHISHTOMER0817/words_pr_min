@@ -29,7 +29,6 @@ app.whenReady().then(() => {
 	win.on("focus", () => {
 		win.setOpacity(0.2);
 	});
-
 	win.on("blur", () => {
 		win.setOpacity(1);
 	});
@@ -38,8 +37,11 @@ app.whenReady().then(() => {
 		win.webContents.send("keypress");
 	});
 
-	// // win.webContents.openDevTools();
-	// win.webContents.on("console-message", (event, level, message) => {
-	// 	console.log("----------------" + message + "-------------------");
-	// });
+	ipcMain.on("wpm-update", (event, WPM) =>{
+		if(WPM === 0){
+			win.minimize();
+		}else{
+			win.restore();
+		}
+	})
 });
